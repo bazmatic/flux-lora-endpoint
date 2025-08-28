@@ -1,0 +1,124 @@
+{
+  "api_usage_notes": [
+    "You can now use either:",
+    "• Just the filename: 'FemaleBaz' (auto-resolves to /app/loras/FemaleBaz.safetensors)",
+    "• Full path: '/app/loras/FemaleBaz.safetensors'",
+    "• Filename without extension: 'FemaleBaz' (automatically adds .safetensors)",
+    "The API will automatically look in /app/loras/ for LoRA files"
+  ],
+  "single_lora_examples": [
+    {
+      "name": "Artistic Portrait Style",
+      "description": "Apply artistic portrait enhancement",
+      "config": {
+        "prompt": "A portrait of a woman, highly detailed",
+        "loras": [
+          {
+            "path": "FemaleBaz",
+            "scale": 0.9
+          }
+        ],
+        "params": {
+          "guidance_scale": 4.0,
+          "num_inference_steps": 20,
+          "height": 1024,
+          "width": 1024
+        }
+      }
+    },
+    {
+      "name": "Cyberpunk Environment",
+      "description": "Transform scenes into cyberpunk style",
+      "config": {
+        "prompt": "A city street at night",
+        "loras": [
+          {
+            "path": "/app/loras/cyberpunk_environment_lora.safetensors",
+            "scale": 0.7
+          }
+        ],
+        "params": {
+          "guidance_scale": 3.5,
+          "num_inference_steps": 25,
+          "height": 1024,
+          "width": 1024
+        }
+      }
+    }
+  ],
+  "multiple_lora_examples": [
+    {
+      "name": "Character + Environment + Style",
+      "description": "Combine character design with environment and artistic style",
+      "config": {
+        "prompt": "An elf warrior in a mystical forest",
+        "loras": [
+          {
+            "path": "/app/loras/elf_character_lora.safetensors",
+            "scale": 0.9
+          },
+          {
+            "path": "/app/loras/fantasy_environment_lora.safetensors",
+            "scale": 0.6
+          },
+          {
+            "path": "/app/loras/digital_art_style_lora.safetensors",
+            "scale": 0.4
+          }
+        ],
+        "params": {
+          "guidance_scale": 4.5,
+          "num_inference_steps": 30,
+          "height": 1024,
+          "width": 1024
+        }
+      }
+    },
+    {
+      "name": "Portrait + Lighting + Mood",
+      "description": "Enhanced portrait with dramatic lighting and mood",
+      "config": {
+        "prompt": "A dramatic portrait with cinematic lighting",
+        "loras": [
+          {
+            "path": "/app/loras/professional_portrait_lora.safetensors",
+            "scale": 0.7
+          },
+          {
+            "path": "/app/loras/cinematic_lighting_lora.safetensors",
+            "scale": 0.5
+          },
+          {
+            "path": "/app/loras/moody_atmosphere_lora.safetensors",
+            "scale": 0.3
+          }
+        ],
+        "params": {
+          "guidance_scale": 4.0,
+          "num_inference_steps": 25,
+          "height": 1024,
+          "width": 1024
+        }
+      }
+    }
+  ],
+  "scale_guidelines": {
+    "single_lora": {
+      "conservative": 0.3,
+      "balanced": 0.6,
+      "strong": 0.8,
+      "very_strong": 1.0
+    },
+    "multiple_loras": {
+      "primary_lora": "0.7-0.9",
+      "secondary_lora": "0.4-0.6",
+      "tertiary_lora": "0.2-0.4"
+    },
+    "notes": [
+      "Lower scales (0.2-0.5) for subtle effects",
+      "Medium scales (0.6-0.8) for balanced influence",
+      "Higher scales (0.9-1.0) for strong transformation",
+      "When combining LoRAs, use lower scales to prevent conflicts"
+    ]
+  }
+}

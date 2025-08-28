@@ -1,0 +1,14 @@
+torch>=2.0.0
+torchvision
+diffusers>=0.25.0
+transformers>=4.30.0
+accelerate>=0.20.0
+safetensors
+Pillow
+numpy
+flask
+gunicorn
+peft>=0.5.0
+sentencepiece
+protobuf
+huggingface-hub>=0.17.0
